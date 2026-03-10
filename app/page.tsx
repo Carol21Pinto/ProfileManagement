@@ -1,17 +1,11 @@
 import ProfileCard from "./components/ProfileCard";
+import { connectDB } from "@/lib/mongodb";
+import Profile from "@/models/Profile";
 
 async function getProfiles() {
-
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000";
-
-  const res = await fetch(
-    `${baseUrl}/api/profiles`,
-    { cache: "no-store" }
-  );
-
-  return res.json();
+  await connectDB();
+  const profiles = await Profile.find();
+  return JSON.parse(JSON.stringify(profiles));
 }
 
 export default async function Home() {
@@ -19,7 +13,6 @@ export default async function Home() {
   const profiles = await getProfiles();
 
   return (
-
     <main className="px-4 py-8 md:p-10 bg-gray-100 min-h-screen">
 
       <h1 className="text-2xl md:text-4xl font-bold text-center mb-8 md:mb-10">
@@ -50,6 +43,5 @@ export default async function Home() {
       </div>
 
     </main>
-
   );
 }

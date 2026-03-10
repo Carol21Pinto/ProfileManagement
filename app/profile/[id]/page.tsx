@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { connectDB } from "@/lib/mongodb";
+import Profile from "@/models/Profile";
 import ProfileHero from "@/app/components/ProfileHero";
 import SkillsSection from "@/app/components/SkillsSection";
 import ProjectsSection from "@/app/components/ProjectsSection";
@@ -7,18 +8,13 @@ import ConnectFooter from "@/app/components/ConnectFooter";
 
 async function getProfile(id: string) {
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000";
+  await connectDB();
 
-  const res = await fetch(
-    `${baseUrl}/api/profiles/${id}`,
-    { cache: "no-store" }
-  );
+  const profile = await Profile.findById(id);
 
-  if (!res.ok) return null;
+  if (!profile) return null;
 
-  return res.json();
+  return JSON.parse(JSON.stringify(profile));
 }
 
 export default async function ProfilePage(props: {
@@ -37,10 +33,8 @@ export default async function ProfilePage(props: {
 
     <main className="bg-gray-100 min-h-screen">
 
-      {/* HERO */}
       <ProfileHero profile={profile} />
 
-      {/* NAME + INFO */}
       <section className="text-center pt-20 md:pt-24 pb-4">
 
         <h1 className="text-2xl md:text-4xl font-bold text-gray-800">
@@ -73,14 +67,10 @@ export default async function ProfilePage(props: {
 
       </section>
 
-      {/* SKILLS */}
       <div className="max-w-6xl mx-auto px-4 md:px-8 mt-6">
-
         <SkillsSection skills={profile.skills || []} />
-
       </div>
 
-      {/* ABOUT */}
       <section className="
         max-w-4xl
         mx-auto
@@ -102,17 +92,12 @@ export default async function ProfilePage(props: {
 
       </section>
 
-      {/* DIVIDER */}
       <div className="max-w-4xl mx-auto border-t border-gray-200 mt-10 md:mt-12"></div>
 
-      {/* PROJECTS */}
       <div className="max-w-6xl mx-auto px-4 md:px-8 mt-12 md:mt-16">
-
         <ProjectsSection projects={profile.projects || []} />
-
       </div>
 
-      {/* VIDEO */}
       {profile.video && (
 
         <div
@@ -126,9 +111,9 @@ export default async function ProfilePage(props: {
 
       )}
 
-      {/* FOOTER */}
       <ConnectFooter profile={profile} />
 
     </main>
+
   );
 }
