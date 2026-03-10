@@ -1,121 +1,203 @@
-# Profile Management Application
+# Student Profile Management Application
 
-A full-stack Profile Management Application built using Next.js and Tailwind CSS.
-The application displays student profiles and allows users to view detailed information.
+A full-stack **Next.js + MongoDB** application that allows users to view detailed student profiles including skills, projects, case studies, and visual resumes.
 
-This project was developed as part of an interview assignment.
-
----
-
-## 🚀 Features
-
-- Display student profile cards
-- View detailed profile details
-- Dynamic routing with Next.js
-- REST API using Next.js API Routes
-- Clean UI with Tailwind CSS
-- Deployed on Vercel
+The application provides a modern responsive UI where users can browse student cards and view detailed profile pages with portfolio-style information.
 
 ---
 
-## 🛠 Tech Stack
+## 🚀 Live Demo
 
-Frontend:
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-
-Backend:
-- Next.js API Routes
-
-Deployment:
-- Vercel
+https://profile-management-sepia-tau.vercel.app/
 
 ---
 
-## 📁 Project Structure
+# ✨ Features
 
+* View all student profiles on the homepage
+* Click a card to open a detailed student profile
+* Portfolio-style profile pages
+* Skills dynamically loaded from MongoDB
+* Toggle between **Case Studies** and **Projects**
+* Embedded **Visual Resume video**
+* Downloadable resume for each student
+* Responsive design (mobile, tablet, desktop)
+* Modern UI with Tailwind CSS
+* MongoDB database integration
+* API routes built using Next.js App Router
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+* Next.js 16 (App Router)
+* React
+* Tailwind CSS
+
+### Backend
+
+* Next.js API Routes
+* Node.js
+* MongoDB
+* Mongoose
+
+### Deployment
+
+* Vercel
+
+---
+
+# 📂 Project Structure
+
+```
 app/
-- page.tsx (Home Page)
-- profile/[id]/page.tsx (Profile Details)
-- api/profiles (APIs)
+ ├── api/
+ │    └── profiles/
+ │         ├── route.ts
+ │         └── [id]/route.ts
+ │
+ ├── components/
+ │    ├── ProfileCard.tsx
+ │    ├── ProfileHero.tsx
+ │    ├── SkillsSection.tsx
+ │    ├── ProjectsSection.tsx
+ │    ├── VideoSection.tsx
+ │    └── ConnectFooter.tsx
+ │
+ ├── profile/[id]/page.tsx
+ └── page.tsx
 
-data/
-- profiles.js (Mock Data)
+lib/
+ └── mongodb.ts
 
----
+models/
+ └── Profile.ts
 
-## 🔗 API Endpoints
+public/
+ └── uploads/
+      └── resumes/
 
-GET /api/profiles  
-GET /api/profiles/:id
-
----
-
-## 💾 Why Mock Data Instead of Real Database?
-
-This project uses mock data instead of a real database because:
-
-- The main focus was frontend, routing, and API integration.
-- It keeps the backend simple and fast.
-- It reduces complexity for a time-limited assignment.
-- The project structure allows easy future database integration.
-
-A real database like MongoDB or PostgreSQL can be added later if required.
-
----
-
-## 🔄 Future Improvements
-
-- Add database integration
-- Add user authentication
-- Enable profile editing
-- Add search and pagination
-- Improve animations
+```
 
 ---
 
-## ⚙️ Setup Instructions
+# ⚙️ Installation
 
-1. Clone Repository
+Clone the repository:
 
-git clone <your-repo-url>
-cd profile-management-app
+```
+git clone https://github.com/your-username/student-profile-management.git
+```
 
-2. Install Dependencies
+Navigate into the project:
 
+```
+cd student-profile-management
+```
+
+Install dependencies:
+
+```
 npm install
+```
 
-3. Add Environment Variable
+---
 
-Create .env.local file:
+# 🔑 Environment Variables
 
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+Create a `.env.local` file in the root directory.
 
-4. Run Project
+```
+MONGODB_URI=your_mongodb_connection_string
+```
 
+Example:
+
+```
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/student-data
+```
+
+---
+
+# ▶️ Run the Project
+
+Start the development server:
+
+```
 npm run dev
+```
 
-Open:
+Open in browser:
 
+```
 http://localhost:3000
+```
 
 ---
 
-## 🌐 Live Demo
+# 📊 Database Schema
 
-https://student-data-hq1p.vercel.app
+Each student profile contains:
+
+```
+name
+avatar
+bio
+email
+phone
+location
+about
+skills[]
+projects[]
+video
+resume
+age
+gender
+pronouns
+```
 
 ---
 
-## 📌 Author
+# 📱 Responsive Design
 
-Ash  
-Post Graduate Student  
-Aspiring Full-Stack Developer
+The application is fully responsive and works across:
+
+* Mobile devices
+* Tablets
+* Desktop screens
+
+Tailwind CSS utility classes are used to handle responsive layouts.
 
 ---
 
-## 📄 License
+# ☁️ Deployment
 
-This project is created for educational and interview purposes.
+The project is deployed using **Vercel**.
+
+Steps to deploy:
+
+1. Push project to GitHub
+2. Import repository into Vercel
+3. Add environment variable:
+
+```
+MONGODB_URI
+```
+
+4. Deploy
+
+---
+
+# 🧑‍💻 Author
+
+Carol Pinto
+
+GitHub: https://github.com/Carol21Pinto
+
+---
+
+# 📄 License
+
+This project is open source and available under the MIT License.
