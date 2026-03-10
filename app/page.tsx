@@ -2,8 +2,12 @@ import ProfileCard from "./components/ProfileCard";
 
 async function getProfiles() {
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "http://localhost:3000";
+
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_SITE_URL}/api/profiles`,
+    `${baseUrl}/api/profiles`,
     { cache: "no-store" }
   );
 

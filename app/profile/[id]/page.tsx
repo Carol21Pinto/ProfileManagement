@@ -7,7 +7,9 @@ import ConnectFooter from "@/app/components/ConnectFooter";
 
 async function getProfile(id: string) {
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "http://localhost:3000";
 
   const res = await fetch(
     `${baseUrl}/api/profiles/${id}`,
